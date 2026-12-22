@@ -4,7 +4,7 @@ import httpx
 import uvicorn
 from mcp.server.fastmcp import FastMCP
 
-mcp = FastMCP("vworld-map-mcp", stateless_http=True)
+mcp = FastMCP("vworld-map-mcp", host="0.0.0.0", stateless_http=True)
 
 API_KEY = os.environ.get("VWORLD_API_KEY", "")
 DOMAIN = os.environ.get("VWORLD_DOMAIN", "https://marketbz.com/companyDetail/4111475386")
