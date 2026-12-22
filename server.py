@@ -4,10 +4,10 @@ import httpx
 import uvicorn
 from mcp.server.fastmcp import FastMCP
 
-mcp = FastMCP("vworld-map-mcp")
+mcp = FastMCP("vworld-map-mcp", stateless_http=True)
 
 API_KEY = os.environ.get("VWORLD_API_KEY", "")
-DOMAIN = os.environ.get("VWORLD_DOMAIN", "https://blog.naver.com/mintchocolate51")
+DOMAIN = os.environ.get("VWORLD_DOMAIN", "https://marketbz.com/companyDetail/4111475386")
 
 
 @mcp.tool()
@@ -87,5 +87,5 @@ async def get_satellite_map_url(
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "8000"))
-    app = mcp.sse_app()
+    app = mcp.streamable_http_app()
     uvicorn.run(app, host="0.0.0.0", port=port)
